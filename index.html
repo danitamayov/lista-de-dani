@@ -396,7 +396,7 @@ const EXTS=[];
 function nextImg(el){const list=JSON.parse(el.dataset.srcs);const i=+el.dataset.i+1;if(i<list.length){el.dataset.i=i;el.src=list[i]}else{el.outerHTML=`<div class="ph">${el.dataset.ph}</div>`}}
 const band=p=>p==null?null:BANDS.find(b=>b.test(p));
 // Regalos marcados: en Supabase si hay conexión configurada (los ve todo el mundo); si no, solo en este navegador.
-const SB_URL="", SB_KEY="";
+const SB_URL="https://ypubnzdzwwomzsupfmes.supabase.co", SB_KEY="sb_publishable_4wCsUiboqPSYPX12O3i1Sw_Lqle-PJU";
 const LIVE=!!(SB_URL&&SB_KEY);
 const SB_H={apikey:SB_KEY};
 let claimed=new Set();
