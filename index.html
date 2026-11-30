@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lista de Dani · Navidad 2026</title>
+<meta name="description" content="Los regalos que Dani quiere esta Navidad, con fotos, precios en soles y enlaces de compra.">
+<meta property="og:title" content="La lista de Dani · Navidad 2026">
+<meta property="og:description" content="Elige un regalo y márcalo como comprado para que nadie lo repita.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ea;--ink:#1c1b19;--tile:#e7e3dc;--muted:#85807a;--line:#d8d3ca;--red:#a8261d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.wrap{padding:0 32px}}
+.topbar{border-bottom:1px solid var(--line);padding:8px 16px;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.brand{font-size:15px;font-weight:500;letter-spacing:-.01em}.brand .serif{font-size:17px}
+nav{display:flex;gap:24px;align-items:center;font-size:13px}
+nav a{color:var(--muted)}nav a:hover{color:var(--ink)}
+@media(max-width:639px){nav a{display:none}}
+.pill{border:1px solid var(--ink);border-radius:999px;padding:6px 16px;transition:.2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.hero{display:grid;gap:40px;padding:40px 0 56px}
+@media(min-width:640px){.hero{padding-top:80px}}
+@media(min-width:1024px){.hero{grid-template-columns:8fr 4fr;align-items:end}}
+h1{font-weight:300;font-size:44px;line-height:.95;letter-spacing:-.04em}
+@media(min-width:640px){h1{font-size:76px}}@media(min-width:1024px){h1{font-size:104px}}
+h1 .serif{color:var(--red)}
+.steps{list-style:none;border-top:1px solid var(--ink);padding-top:16px;font-size:14px;line-height:24px}
+.steps li{display:grid;grid-template-columns:2.25rem 1fr;margin-bottom:12px}
+.steps .mono{font-size:11px;color:var(--muted)}
+.note{margin-top:20px;font-size:12px;line-height:20px;color:var(--muted)}
+.list{border-top:1px solid var(--line);padding-top:32px}
+.filters{display:flex;gap:8px 28px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+@media(min-width:640px){.filters{flex-wrap:wrap}}
+.filters button{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0;font-size:22px;letter-spacing:-.02em;color:rgba(133,128,122,.6);transition:color .2s}
+@media(min-width:640px){.filters button{font-size:28px}}
+.filters button:hover{color:var(--muted)}
+.filters button[aria-pressed=true]{color:var(--ink)}
+.filters button[aria-pressed=true]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.filters sup{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0}
+.status{min-height:24px;padding-top:12px;font-size:13px;color:var(--red)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:40px 12px;padding-top:16px}
+@media(min-width:640px){.grid{gap:40px 20px}}
+@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column}
+.tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.tile img{width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply;transition:transform .5s,opacity .3s}
+.card:hover .tile img{transform:scale(1.04)}
+.tile .ph{display:flex;align-items:flex-end;height:100%;padding:16px;font-weight:300;font-size:26px;line-height:1;letter-spacing:-.03em;color:rgba(28,27,25,.25)}
+@media(min-width:640px){.tile .ph{font-size:34px}}
+.tag{position:absolute;left:12px;top:12px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.stamp{position:absolute;right:12px;top:12px;transform:rotate(-6deg);border:1px solid var(--red);border-radius:999px;padding:4px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.go{position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .go{opacity:1}
+.meta{display:flex;flex-direction:column;flex:1;padding-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.row .mono{font-size:11px;color:var(--muted)}
+.price{font-size:13px;font-variant-numeric:tabular-nums}
+.card h3{font-weight:400;font-size:15px;line-height:1.35;padding-top:8px}
+.detail{padding-top:4px;font-size:12px;line-height:20px;color:var(--muted)}
+.act{margin-top:auto;padding-top:12px;font-size:12px}
+.btn{border:1px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:12px;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.confirm{display:flex;gap:12px;align-items:center}.confirm span{color:var(--muted)}
+.yes{background:var(--red);color:var(--bg);border-radius:999px;padding:4px 12px}
+.no{text-decoration:underline;text-underline-offset:4px}
+.done{color:var(--muted)}
+.claimed .tile img{opacity:.35;filter:grayscale(1)}
+.claimed .price{color:var(--muted);text-decoration:line-through}
+.claimed h3{color:var(--muted)}
+footer{margin-top:112px;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:32px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.wordmark{white-space:nowrap;user-select:none;padding-top:24px;font-weight:300;font-size:19vw;line-height:.8;letter-spacing:-.06em}
+@media(min-width:1024px){.wordmark{font-size:17.5vw}}@media(min-width:1400px){.wordmark{font-size:245px}}
+.wordmark .serif{color:var(--red)}
+.favs{border-top:1px solid var(--line);padding:32px 0 64px}
+.favs-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:24px}
+.favs h2{font-weight:400;font-size:28px;letter-spacing:-.02em}@media(min-width:640px){.favs h2{font-size:40px}}
+.favs h2 .serif{color:var(--red)}
+.favs-head .mono{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.favgrid{list-style:none;display:grid;grid-template-columns:1fr;gap:40px 20px}
+@media(min-width:640px){.favgrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.favgrid{grid-template-columns:repeat(3,1fr)}}
+.favgrid .tile{aspect-ratio:1}.favgrid h3{font-size:20px}
+.tag .fav{color:var(--red)}
+.brand-s{text-transform:uppercase;letter-spacing:.1em}
+.preview-flag{position:fixed;left:12px;bottom:12px;background:var(--ink);color:var(--bg);font-size:11px;padding:6px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="topbar mono" id="topbar">navidad 2026 · 28 regalos · 0 ya comprados</div>
+<div class="wrap">
+  <header>
+    <a href="#top" class="brand">la lista de <span class="serif">Dani</span></a>
+    <nav><a href="#como-funciona">cómo funciona</a><button class="pill" id="share">compartir lista</button></nav>
+  </header>
+  <section class="hero" id="top">
+    <h1>cosas que me<br>harían feliz <span class="serif">esta</span><br>navidad.</h1>
+    <div id="como-funciona">
+      <ol class="steps">
+        <li><span class="mono">01</span><span>Elige un regalo de la lista.</span></li>
+        <li><span class="mono">02</span><span>Cómpralo en la tienda del enlace.</span></li>
+        <li><span class="mono">03</span><span>Márcalo con “yo lo regalo” para que nadie lo repita.</span></li>
+      </ol>
+      <p class="note">Nadie ve quién marcó cada regalo — ni siquiera yo.</p>
+    </div>
+  </section>
+  <section class="favs" id="favs-sec"><div class="favs-head"><h2><span class="serif">mis</span> favoritos</h2><span class="mono">los que más quiero</span></div><ul class="favgrid" id="favgrid"><li class="card"><a class="tile" href="https://blummishop.com/product/collagen-eye-patch-jericho-rose-jelly-parches-de-colageno/" target="_blank" rel="noreferrer"><img src="https://blummishop.com/wp-content/uploads/2025/02/Collagen-eye-patch-Jericho-rose-jelly.png" alt="Parches de colágeno Jericho Rose Jelly" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">15<span class="brand-s"> · Blummi</span></span><span class="price">S/ 115.00</span></div><h3>Parches de colágeno Jericho Rose Jelly</h3><p class="detail">Para ojeras</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://petitelune.pe/products/iris-diaria-preventa?variant=67612783444217" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0835/5915/3913/files/25.png" alt="Agenda Iris Petit semanal" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">16<span class="brand-s"> · Petite Lune</span></span><span class="price">S/ 115.90</span></div><h3>Agenda Iris Petit semanal</h3><p class="detail">Portada Iris (la roja)</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://petitelune.pe/products/leather-journal" target="_blank" rel="noreferrer"><img src="https://petitelune.pe/cdn/shop/files/marronrosa.png" alt="Memory journal" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">18<span class="brand-s"> · Petite Lune</span></span><span class="price">S/ 125.00</span></div><h3>Memory journal</h3><p class="detail">Cuero dark brown, elástico vino, personalizado con “Dani” en cursiva</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://tienda.mikimatcha.com/products/ceremonial-exclusive" target="_blank" rel="noreferrer"><img src="https://tienda.mikimatcha.com/cdn/shop/files/MikiMatchaceremonial_altacalidad_matchajapones_latte_lata.png" alt="Matcha Ceremonial Exclusive" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">19<span class="brand-s"> · Miki Matcha</span></span><span class="price">S/ 125.00</span></div><h3>Matcha Ceremonial Exclusive</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/prod17500468/Set-x3-Sartenes-Ceramica-20-cm,-24-cm-y-30-cm/sku17860073" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/sku17860073_1/public" alt="Set x3 sartenes de cerámica" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">23<span class="brand-s"> · Oster</span></span><span class="price">S/ 179.90</span></div><h3>Set x3 sartenes de cerámica</h3><p class="detail">20, 24 y 30 cm</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/19903732/Serum-Kerastase-Nutritive-8H-Magic-Night-nutricion-nocturna-para-cabello-seco-90ml-/19903732" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/19903732_01/public" alt="Nutritive 8H Magic Night Serum" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">24<span class="brand-s"> · Kérastase</span></span><span class="price">S/ 181.00</span></div><h3>Nutritive 8H Magic Night Serum</h3><p class="detail">90 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://pe.loccitane.com/products/aceite-de-ducha-almendra-500ml-29hd500a26" target="_blank" rel="noreferrer"><img src="https://pe.loccitane.com/cdn/shop/files/1200PNG-29HD500A26C_SQUARE_RVB.webp" alt="Aceite de ducha de almendra" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">25<span class="brand-s"> · L&#x27;Occitane</span></span><span class="price">S/ 191.20</span></div><h3>Aceite de ducha de almendra</h3><p class="detail">500 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/17546991/serum-kerastase-genesis-anti-caida-para-cabello-quebradizo-90ml/17546991" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/17546991_01/public" alt="Genesis Serum anti-caída" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">26<span class="brand-s"> · Kérastase</span></span><span class="price">S/ 195.50</span></div><h3>Genesis Serum anti-caída</h3><p class="detail">90 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li></ul></section>
+  <section class="list">
+    <div class="filters" id="filters"><button aria-pressed="true">todos<sup>28</sup></button><button aria-pressed="false">disponibles<sup>28</sup></button><button aria-pressed="false">menos de S/ 50<sup>5</sup></button><button aria-pressed="false">S/ 50–99<sup>8</sup></button><button aria-pressed="false">S/ 100–299<sup>14</sup></button><button aria-pressed="false">S/ 300 a más<sup>1</sup></button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <ul class="grid" id="grid"><li class="card"><a class="tile" href="https://www.miniso.pe/rizadores-velcro-para-pelo-8-piezas-miniso/p" target="_blank" rel="noreferrer"><img src="https://minisope.vtexassets.com/arquivos/ids/324934/Rizadores-velcro-para-pelo-8-piezas-Miniso-1-25977.jpg" alt="Rizadores velcro x8" referrerpolicy="no-referrer"><span class="tag mono">menos de S/ 50</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">01<span class="brand-s"> · Miniso</span></span><span class="price">S/ 17.90</span></div><h3>Rizadores velcro x8</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.wong.pe/infusion-herbal-sin-cafeina-peppermint-stash-caja-20-unid/p" target="_blank" rel="noreferrer"><img src="https://wongfood.vtexassets.com/arquivos/ids/492000/Infusi-n-Herbal-Sin-Cafe-na-Peppermint-Stash-Caja-20-unid-1-218521562.jpg" alt="Infusión Peppermint" referrerpolicy="no-referrer"><span class="tag mono">menos de S/ 50</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">02<span class="brand-s"> · Stash</span></span><span class="price">S/ 33.90</span></div><h3>Infusión Peppermint</h3><p class="detail">Caja de 20 bolsitas, sin cafeína</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://blummishop.com/product/medicube-egf-nad-firming-gel-mask-mascarilla-reafirmante/" target="_blank" rel="noreferrer"><img src="https://blummishop.com/wp-content/uploads/2026/10/Medicube-EGF-NAD-Firming-Gel-Mask-2.png" alt="Mascarilla reafirmante Jelly EGF NAD" referrerpolicy="no-referrer"><span class="tag mono">menos de S/ 50</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">03<span class="brand-s"> · Medicube</span></span><span class="price">S/ 35.00</span></div><h3>Mascarilla reafirmante Jelly EGF NAD</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://sicurezza.pe/collections/calzones/products/new-cotton-bikini-copy" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/1506/0122/files/CottonBikini_Negro_000_000.jpg" alt="New Cotton Bikini" referrerpolicy="no-referrer"><span class="tag mono">menos de S/ 50</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">04<span class="brand-s"> · Sicurezza</span></span><span class="price">S/ 35.91</span></div><h3>New Cotton Bikini</h3><p class="detail">Negro o beige</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.wong.pe/infusi-n-whittard-organic-peppermint-20un-1066515/p" target="_blank" rel="noreferrer"><img src="https://wongfood.vtexassets.com/arquivos/ids/828924/INFUSION-ORGA-PEPPERMINT-WHITTARD-20UN-1-351722254.jpg" alt="Organic Peppermint" referrerpolicy="no-referrer"><span class="tag mono">menos de S/ 50</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">05<span class="brand-s"> · Whittard</span></span><span class="price">S/ 42.90</span></div><h3>Organic Peppermint</h3><p class="detail">Caja de 20 bolsitas</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.wong.pe/protector-solar-hawaiian-tropic-sheer-touch-240ml-461918/p" target="_blank" rel="noreferrer"><img src="https://wongfood.vtexassets.com/arquivos/ids/813814/Protector-Solar-Hawaiian-Tropic-Sheer-Touch-240ml-1-25721.jpg" alt="Protector solar Sheer Touch" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">06<span class="brand-s"> · Hawaiian Tropic</span></span><span class="price">S/ 55.92</span></div><h3>Protector solar Sheer Touch</h3><p class="detail">240 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.wayrafit.com/products/cintas-bucales" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0718/3666/4040/files/53_839d5403-a862-450d-b811-7b806defbc8b.png" alt="Cintas bucales" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">07<span class="brand-s"> · Wayra</span></span><span class="price">S/ 59.00</span></div><h3>Cintas bucales</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://aromahaus.com.pe/products/spray-aromatico-citronella-125ml?variant=45504001867915" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0728/3104/1675/files/Botella_de_citronela_en_mesa_terraza.png" alt="Spray aromático citronella" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">08<span class="brand-s"> · Aromahaus</span></span><span class="price">S/ 60.00</span></div><h3>Spray aromático citronella</h3><p class="detail">250 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://sicurezza.pe/products/strapless-top?variant=40830241800274" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/1506/0122/files/StrapessTop_blanco_000_000.jpg" alt="Strapless top" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">09<span class="brand-s"> · Sicurezza</span></span><span class="price">S/ 63.20</span></div><h3>Strapless top</h3><p class="detail">¡Blanco!</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://tienda.mikimatcha.com/products/miki-matcha-premium" target="_blank" rel="noreferrer"><img src="https://tienda.mikimatcha.com/cdn/shop/files/IMG_9943.png" alt="Matcha Premium" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">10<span class="brand-s"> · Miki Matcha</span></span><span class="price">S/ 65.00</span></div><h3>Matcha Premium</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://pe.hm.com/1259065007-135766/p" target="_blank" rel="noreferrer"><img src="https://hmperu.vtexassets.com/arquivos/ids/6467408/Pantalon-en-mezcla-de-lino---Blanco---H-M-PE.jpg" alt="Pantalón en mezcla de lino" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">11<span class="brand-s"> · H&amp;M</span></span><span class="price">S/ 76.00</span></div><h3>Pantalón en mezcla de lino</h3><p class="detail">Talla M</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.tailoy.com.pe/set-x24-acuarelas-pastillas-pincel-faber-castell-48236.html" target="_blank" rel="noreferrer"><img src="https://production-tailoy-repo-magento-statics.s3.amazonaws.com/imagenes/265x265/productos/i/s/e/set-x24-acuarelas-pastillas-pincel-faber-castell-48236-default-1.jpg" alt="Acuarelas x24 con pincel" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">12<span class="brand-s"> · Faber-Castell</span></span><span class="price">S/ 86.20</span></div><h3>Acuarelas x24 con pincel</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://lucianagamarrastudio.myshopify.com/products/le-fleur-mug" target="_blank" rel="noreferrer"><img src="https://lucianagamarrastudio.myshopify.com/cdn/shop/files/Captura_de_Pantalla_2025-03-20_a_la_s_5.43.20_p._m._1200x1200.png" alt="Taza Le Fleur" referrerpolicy="no-referrer"><span class="tag mono">S/ 50–99</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">13<span class="brand-s"> · Luciana Gamarra Studio</span></span><span class="price">S/ 89.00</span></div><h3>Taza Le Fleur</h3><p class="detail">Amo todas las tazas de esta tienda</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/155679718/tabla-de-picar-acero-inoxidable-3423-cm-diseno-premium/155679719" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/155679719_01/public" alt="Tabla de picar de acero inoxidable" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">14<span class="brand-s"> · Falabella</span></span><span class="price">S/ 101.90</span></div><h3>Tabla de picar de acero inoxidable</h3><p class="detail">34 × 23 cm</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://blummishop.com/product/collagen-eye-patch-jericho-rose-jelly-parches-de-colageno/" target="_blank" rel="noreferrer"><img src="https://blummishop.com/wp-content/uploads/2025/02/Collagen-eye-patch-Jericho-rose-jelly.png" alt="Parches de colágeno Jericho Rose Jelly" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">15<span class="brand-s"> · Blummi</span></span><span class="price">S/ 115.00</span></div><h3>Parches de colágeno Jericho Rose Jelly</h3><p class="detail">Para ojeras</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://petitelune.pe/products/iris-diaria-preventa?variant=67612783444217" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0835/5915/3913/files/25.png" alt="Agenda Iris Petit semanal" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">16<span class="brand-s"> · Petite Lune</span></span><span class="price">S/ 115.90</span></div><h3>Agenda Iris Petit semanal</h3><p class="detail">Portada Iris (la roja)</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.wayrafit.com/products/slipy-by-wayra" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0718/3666/4040/files/SLIPY_Product_Gallery_7.png" alt="Antifaz Slipy" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">17<span class="brand-s"> · Wayra</span></span><span class="price">S/ 118.00</span></div><h3>Antifaz Slipy</h3><p class="detail">100% blackout</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://petitelune.pe/products/leather-journal" target="_blank" rel="noreferrer"><img src="https://petitelune.pe/cdn/shop/files/marronrosa.png" alt="Memory journal" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">18<span class="brand-s"> · Petite Lune</span></span><span class="price">S/ 125.00</span></div><h3>Memory journal</h3><p class="detail">Cuero dark brown, elástico vino, personalizado con “Dani” en cursiva</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://tienda.mikimatcha.com/products/ceremonial-exclusive" target="_blank" rel="noreferrer"><img src="https://tienda.mikimatcha.com/cdn/shop/files/MikiMatchaceremonial_altacalidad_matchajapones_latte_lata.png" alt="Matcha Ceremonial Exclusive" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">19<span class="brand-s"> · Miki Matcha</span></span><span class="price">S/ 125.00</span></div><h3>Matcha Ceremonial Exclusive</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.thomas.com.pe/thomaspe/peespumador-leche-th-4110i.html" target="_blank" rel="noreferrer"><img src="https://www.thomas.com.pe/media/catalog/product/t/h/th_4110i_1200x1200_-1_1_1.jpg" alt="Espumador de leche TH-4110I" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">20<span class="brand-s"> · Thomas</span></span><span class="price">S/ 129.00</span></div><h3>Espumador de leche TH-4110I</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://inkafarma.pe/producto/fotoprotector-en-spray-isdin-transparent-250ml/027936" target="_blank" rel="noreferrer"><img src="https://dcuk1cxrnzjkh.cloudfront.net/imagesproducto/027936X.jpg" alt="Fotoprotector spray Transparent" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">21<span class="brand-s"> · ISDIN</span></span><span class="price">S/ 139.90</span></div><h3>Fotoprotector spray Transparent</h3><p class="detail">250 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://bluezoneperu.com/products/mat-antideslizante-beam-yoga-mat" target="_blank" rel="noreferrer"><img src="https://cdn.shopify.com/s/files/1/0906/7433/1951/files/mat-antideslizante-beam-Yoga-Mat-Blue-Zone-BMAT01SHA.webp" alt="Mat de yoga antideslizante 5 mm" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">22<span class="brand-s"> · Blue Zone</span></span><span class="price">S/ 169.15</span></div><h3>Mat de yoga antideslizante 5 mm</h3><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/prod17500468/Set-x3-Sartenes-Ceramica-20-cm,-24-cm-y-30-cm/sku17860073" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/sku17860073_1/public" alt="Set x3 sartenes de cerámica" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">23<span class="brand-s"> · Oster</span></span><span class="price">S/ 179.90</span></div><h3>Set x3 sartenes de cerámica</h3><p class="detail">20, 24 y 30 cm</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/19903732/Serum-Kerastase-Nutritive-8H-Magic-Night-nutricion-nocturna-para-cabello-seco-90ml-/19903732" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/19903732_01/public" alt="Nutritive 8H Magic Night Serum" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">24<span class="brand-s"> · Kérastase</span></span><span class="price">S/ 181.00</span></div><h3>Nutritive 8H Magic Night Serum</h3><p class="detail">90 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://pe.loccitane.com/products/aceite-de-ducha-almendra-500ml-29hd500a26" target="_blank" rel="noreferrer"><img src="https://pe.loccitane.com/cdn/shop/files/1200PNG-29HD500A26C_SQUARE_RVB.webp" alt="Aceite de ducha de almendra" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">25<span class="brand-s"> · L&#x27;Occitane</span></span><span class="price">S/ 191.20</span></div><h3>Aceite de ducha de almendra</h3><p class="detail">500 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/17546991/serum-kerastase-genesis-anti-caida-para-cabello-quebradizo-90ml/17546991" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/17546991_01/public" alt="Genesis Serum anti-caída" referrerpolicy="no-referrer"><span class="tag mono"><span class="fav">♥ favorito</span></span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">26<span class="brand-s"> · Kérastase</span></span><span class="price">S/ 195.50</span></div><h3>Genesis Serum anti-caída</h3><p class="detail">90 ml</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.nespresso.com.pe/aeroccino-3-black-pe-3694-us-bk/p" target="_blank" rel="noreferrer"><img src="https://nespressoperub2c.vtexassets.com/arquivos/ids/156433/Espumador-de-Leche-Aeroccino-3.png" alt="Espumador Aeroccino 3" referrerpolicy="no-referrer"><span class="tag mono">S/ 100–299</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">27<span class="brand-s"> · Nespresso</span></span><span class="price">S/ 244.30</span></div><h3>Espumador Aeroccino 3</h3><p class="detail">Color negro</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li><li class="card"><a class="tile" href="https://www.falabella.com.pe/falabella-pe/product/20565068/licuadora-profesional-2l-potencia-maxima-1400w-bn701cl/20565068" target="_blank" rel="noreferrer"><img src="https://media.falabella.com/falabellaPE/20565068_01/public" alt="Licuadora profesional 2 L" referrerpolicy="no-referrer"><span class="tag mono">S/ 300 a más</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><div class="meta"><div class="row"><span class="mono">28<span class="brand-s"> · Ninja</span></span><span class="price">S/ 329.00</span></div><h3>Licuadora profesional 2 L</h3><p class="detail">En verdad cualquiera que pueda picar hielo</p><div class="act"><button class="btn">yo lo regalo</button></div></div></li></ul>
+  </section>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot mono"><span>hecho con cariño · lima</span><span id="checked">precios referenciales en soles · revisados el 30 nov 2026</span></div>
+    <p class="wordmark" aria-hidden="true">lista de <span class="serif">dani</span></p>
+  </div>
+</footer>
+<div class="preview-flag mono">preview · los “comprados” se guardan solo en este navegador</div>
+
+<script>
+// Generado desde gifts.ts para el preview
+window.GIFTS=[
+ {
+  "id": "rizadores-miniso",
+  "title": "Rizadores velcro x8",
+  "brand": "Miniso",
+  "price": 17.9,
+  "image": "https://minisope.vtexassets.com/arquivos/ids/324934/Rizadores-velcro-para-pelo-8-piezas-Miniso-1-25977.jpg",
+  "url": "https://www.miniso.pe/rizadores-velcro-para-pelo-8-piezas-miniso/p"
+ },
+ {
+  "id": "peppermint-stash",
+  "title": "Infusión Peppermint",
+  "brand": "Stash",
+  "price": 33.9,
+  "details": "Caja de 20 bolsitas, sin cafeína",
+  "image": "https://wongfood.vtexassets.com/arquivos/ids/492000/Infusi-n-Herbal-Sin-Cafe-na-Peppermint-Stash-Caja-20-unid-1-218521562.jpg",
+  "url": "https://www.wong.pe/infusion-herbal-sin-cafeina-peppermint-stash-caja-20-unid/p"
+ },
+ {
+  "id": "mascarilla-medicube",
+  "title": "Mascarilla reafirmante Jelly EGF NAD",
+  "brand": "Medicube",
+  "price": 35,
+  "image": "https://blummishop.com/wp-content/uploads/2026/10/Medicube-EGF-NAD-Firming-Gel-Mask-2.png",
+  "url": "https://blummishop.com/product/medicube-egf-nad-firming-gel-mask-mascarilla-reafirmante/"
+ },
+ {
+  "id": "cotton-bikini-sicurezza",
+  "title": "New Cotton Bikini",
+  "brand": "Sicurezza",
+  "price": 35.91,
+  "details": "Negro o beige",
+  "image": "https://cdn.shopify.com/s/files/1/1506/0122/files/CottonBikini_Negro_000_000.jpg",
+  "url": "https://sicurezza.pe/collections/calzones/products/new-cotton-bikini-copy"
+ },
+ {
+  "id": "peppermint-whittard",
+  "title": "Organic Peppermint",
+  "brand": "Whittard",
+  "price": 42.9,
+  "details": "Caja de 20 bolsitas",
+  "image": "https://wongfood.vtexassets.com/arquivos/ids/828924/INFUSION-ORGA-PEPPERMINT-WHITTARD-20UN-1-351722254.jpg",
+  "url": "https://www.wong.pe/infusi-n-whittard-organic-peppermint-20un-1066515/p"
+ },
+ {
+  "id": "bloqueador-hawaiian-tropic",
+  "title": "Protector solar Sheer Touch",
+  "brand": "Hawaiian Tropic",
+  "price": 55.92,
+  "details": "240 ml",
+  "image": "https://wongfood.vtexassets.com/arquivos/ids/813814/Protector-Solar-Hawaiian-Tropic-Sheer-Touch-240ml-1-25721.jpg",
+  "url": "https://www.wong.pe/protector-solar-hawaiian-tropic-sheer-touch-240ml-461918/p"
+ },
+ {
+  "id": "cintas-bucales-wayra",
+  "title": "Cintas bucales",
+  "brand": "Wayra",
+  "price": 59,
+  "image": "https://cdn.shopify.com/s/files/1/0718/3666/4040/files/53_839d5403-a862-450d-b811-7b806defbc8b.png",
+  "url": "https://www.wayrafit.com/products/cintas-bucales"
+ },
+ {
+  "id": "spray-citronella-aromahaus",
+  "title": "Spray aromático citronella",
+  "brand": "Aromahaus",
+  "price": 60,
+  "details": "250 ml",
+  "image": "https://cdn.shopify.com/s/files/1/0728/3104/1675/files/Botella_de_citronela_en_mesa_terraza.png",
+  "url": "https://aromahaus.com.pe/products/spray-aromatico-citronella-125ml?variant=45504001867915"
+ },
+ {
+  "id": "strapless-top-sicurezza",
+  "title": "Strapless top",
+  "brand": "Sicurezza",
+  "price": 63.2,
+  "details": "¡Blanco!",
+  "image": "https://cdn.shopify.com/s/files/1/1506/0122/files/StrapessTop_blanco_000_000.jpg",
+  "url": "https://sicurezza.pe/products/strapless-top?variant=40830241800274"
+ },
+ {
+  "id": "matcha-premium-miki",
+  "title": "Matcha Premium",
+  "brand": "Miki Matcha",
+  "price": 65,
+  "image": "https://tienda.mikimatcha.com/cdn/shop/files/IMG_9943.png",
+  "url": "https://tienda.mikimatcha.com/products/miki-matcha-premium"
+ },
+ {
+  "id": "pantalon-lino-hm",
+  "title": "Pantalón en mezcla de lino",
+  "brand": "H&M",
+  "price": 76,
+  "details": "Talla M",
+  "image": "https://hmperu.vtexassets.com/arquivos/ids/6467408/Pantalon-en-mezcla-de-lino---Blanco---H-M-PE.jpg",
+  "url": "https://pe.hm.com/1259065007-135766/p"
+ },
+ {
+  "id": "acuarelas-faber-castell",
+  "title": "Acuarelas x24 con pincel",
+  "brand": "Faber-Castell",
+  "price": 86.2,
+  "image": "https://production-tailoy-repo-magento-statics.s3.amazonaws.com/imagenes/265x265/productos/i/s/e/set-x24-acuarelas-pastillas-pincel-faber-castell-48236-default-1.jpg",
+  "url": "https://www.tailoy.com.pe/set-x24-acuarelas-pastillas-pincel-faber-castell-48236.html"
+ },
+ {
+  "id": "taza-le-fleur",
+  "title": "Taza Le Fleur",
+  "brand": "Luciana Gamarra Studio",
+  "price": 89,
+  "details": "Amo todas las tazas de esta tienda",
+  "image": "https://lucianagamarrastudio.myshopify.com/cdn/shop/files/Captura_de_Pantalla_2025-03-20_a_la_s_5.43.20_p._m._1200x1200.png",
+  "url": "https://lucianagamarrastudio.myshopify.com/products/le-fleur-mug"
+ },
+ {
+  "id": "tabla-picar-acero",
+  "title": "Tabla de picar de acero inoxidable",
+  "brand": "Falabella",
+  "price": 101.9,
+  "details": "34 × 23 cm",
+  "image": "https://media.falabella.com/falabellaPE/155679719_01/public",
+  "url": "https://www.falabella.com.pe/falabella-pe/product/155679718/tabla-de-picar-acero-inoxidable-3423-cm-diseno-premium/155679719"
+ },
+ {
+  "id": "parches-jericho-rose",
+  "title": "Parches de colágeno Jericho Rose Jelly",
+  "brand": "Blummi",
+  "price": 115,
+  "details": "Para ojeras",
+  "image": "https://blummishop.com/wp-content/uploads/2025/02/Collagen-eye-patch-Jericho-rose-jelly.png",
+  "url": "https://blummishop.com/product/collagen-eye-patch-jericho-rose-jelly-parches-de-colageno/",
+  "favorite": true
+ },
+ {
+  "id": "agenda-iris-petite-lune",
+  "title": "Agenda Iris Petit semanal",
+  "brand": "Petite Lune",
+  "price": 115.9,
+  "details": "Portada Iris (la roja)",
+  "image": "https://cdn.shopify.com/s/files/1/0835/5915/3913/files/25.png",
+  "url": "https://petitelune.pe/products/iris-diaria-preventa?variant=67612783444217",
+  "favorite": true
+ },
+ {
+  "id": "antifaz-slipy-wayra",
+  "title": "Antifaz Slipy",
+  "brand": "Wayra",
+  "price": 118,
+  "details": "100% blackout",
+  "image": "https://cdn.shopify.com/s/files/1/0718/3666/4040/files/SLIPY_Product_Gallery_7.png",
+  "url": "https://www.wayrafit.com/products/slipy-by-wayra"
+ },
+ {
+  "id": "memory-journal-petite-lune",
+  "title": "Memory journal",
+  "brand": "Petite Lune",
+  "price": 125,
+  "details": "Cuero dark brown, elástico vino, personalizado con “Dani” en cursiva",
+  "image": "https://petitelune.pe/cdn/shop/files/marronrosa.png",
+  "url": "https://petitelune.pe/products/leather-journal",
+  "favorite": true
+ },
+ {
+  "id": "matcha-ceremonial-miki",
+  "title": "Matcha Ceremonial Exclusive",
+  "brand": "Miki Matcha",
+  "price": 125,
+  "image": "https://tienda.mikimatcha.com/cdn/shop/files/MikiMatchaceremonial_altacalidad_matchajapones_latte_lata.png",
+  "url": "https://tienda.mikimatcha.com/products/ceremonial-exclusive",
+  "favorite": true
+ },
+ {
+  "id": "espumador-thomas",
+  "title": "Espumador de leche TH-4110I",
+  "brand": "Thomas",
+  "price": 129,
+  "image": "https://www.thomas.com.pe/media/catalog/product/t/h/th_4110i_1200x1200_-1_1_1.jpg",
+  "url": "https://www.thomas.com.pe/thomaspe/peespumador-leche-th-4110i.html"
+ },
+ {
+  "id": "isdin-transparent",
+  "title": "Fotoprotector spray Transparent",
+  "brand": "ISDIN",
+  "price": 139.9,
+  "details": "250 ml",
+  "image": "https://dcuk1cxrnzjkh.cloudfront.net/imagesproducto/027936X.jpg",
+  "url": "https://inkafarma.pe/producto/fotoprotector-en-spray-isdin-transparent-250ml/027936"
+ },
+ {
+  "id": "mat-yoga-beam-bluezone",
+  "title": "Mat de yoga antideslizante 5 mm",
+  "brand": "Blue Zone",
+  "price": 169.15,
+  "image": "https://cdn.shopify.com/s/files/1/0906/7433/1951/files/mat-antideslizante-beam-Yoga-Mat-Blue-Zone-BMAT01SHA.webp",
+  "url": "https://bluezoneperu.com/products/mat-antideslizante-beam-yoga-mat"
+ },
+ {
+  "id": "sartenes-oster",
+  "title": "Set x3 sartenes de cerámica",
+  "brand": "Oster",
+  "price": 179.9,
+  "details": "20, 24 y 30 cm",
+  "image": "https://media.falabella.com/falabellaPE/sku17860073_1/public",
+  "url": "https://www.falabella.com.pe/falabella-pe/product/prod17500468/Set-x3-Sartenes-Ceramica-20-cm,-24-cm-y-30-cm/sku17860073",
+  "favorite": true
+ },
+ {
+  "id": "kerastase-magic-night",
+  "title": "Nutritive 8H Magic Night Serum",
+  "brand": "Kérastase",
+  "price": 181,
+  "details": "90 ml",
+  "image": "https://media.falabella.com/falabellaPE/19903732_01/public",
+  "url": "https://www.falabella.com.pe/falabella-pe/product/19903732/Serum-Kerastase-Nutritive-8H-Magic-Night-nutricion-nocturna-para-cabello-seco-90ml-/19903732",
+  "favorite": true
+ },
+ {
+  "id": "aceite-almendra-loccitane",
+  "title": "Aceite de ducha de almendra",
+  "brand": "L'Occitane",
+  "price": 191.2,
+  "details": "500 ml",
+  "image": "https://pe.loccitane.com/cdn/shop/files/1200PNG-29HD500A26C_SQUARE_RVB.webp",
+  "url": "https://pe.loccitane.com/products/aceite-de-ducha-almendra-500ml-29hd500a26",
+  "favorite": true
+ },
+ {
+  "id": "kerastase-genesis",
+  "title": "Genesis Serum anti-caída",
+  "brand": "Kérastase",
+  "price": 195.5,
+  "details": "90 ml",
+  "image": "https://media.falabella.com/falabellaPE/17546991_01/public",
+  "url": "https://www.falabella.com.pe/falabella-pe/product/17546991/serum-kerastase-genesis-anti-caida-para-cabello-quebradizo-90ml/17546991",
+  "favorite": true
+ },
+ {
+  "id": "aeroccino-nespresso",
+  "title": "Espumador Aeroccino 3",
+  "brand": "Nespresso",
+  "price": 244.3,
+  "details": "Color negro",
+  "image": "https://nespressoperub2c.vtexassets.com/arquivos/ids/156433/Espumador-de-Leche-Aeroccino-3.png",
+  "url": "https://www.nespresso.com.pe/aeroccino-3-black-pe-3694-us-bk/p"
+ },
+ {
+  "id": "licuadora-ninja",
+  "title": "Licuadora profesional 2 L",
+  "brand": "Ninja",
+  "price": 329,
+  "details": "En verdad cualquiera que pueda picar hielo",
+  "image": "https://media.falabella.com/falabellaPE/20565068_01/public",
+  "url": "https://www.falabella.com.pe/falabella-pe/product/20565068/licuadora-profesional-2l-potencia-maxima-1400w-bn701cl/20565068"
+ }
+];
+window.PRICES_CHECKED_ON="30 nov 2026";
+</script>
+<script>
+const ITEMS=window.GIFTS;
+const BANDS=[{key:"lt50",label:"menos de S/ 50",test:p=>p<50},{key:"50-99",label:"S/ 50–99",test:p=>p>=50&&p<100},{key:"100-299",label:"S/ 100–299",test:p=>p>=100&&p<300},{key:"300",label:"S/ 300 a más",test:p=>p>=300}];
+// Fotos locales: fotos/01.jpg (o .png/.webp/.jpeg) tiene prioridad sobre la imagen de la tienda.
+const EXTS=[];
+function nextImg(el){const list=JSON.parse(el.dataset.srcs);const i=+el.dataset.i+1;if(i<list.length){el.dataset.i=i;el.src=list[i]}else{el.outerHTML=`<div class="ph">${el.dataset.ph}</div>`}}
+const band=p=>p==null?null:BANDS.find(b=>b.test(p));
+// Regalos marcados: en Supabase si hay conexión configurada (los ve todo el mundo); si no, solo en este navegador.
+const SB_URL="", SB_KEY="";
+const LIVE=!!(SB_URL&&SB_KEY);
+const SB_H={apikey:SB_KEY};
+let claimed=new Set();
+if(!LIVE){try{claimed=new Set(JSON.parse(localStorage.getItem("wl-claimed")||"[]"))}catch{}}
+async function loadClaims(){
+  if(!LIVE)return;
+  try{const r=await fetch(`${SB_URL}/rest/v1/gift_claims?select=item_id`,{headers:SB_H,cache:"no-store"});if(!r.ok)throw 0;
+    const next=new Set((await r.json()).map(x=>x.item_id));
+    if(next.size!==claimed.size||[...next].some(id=>!claimed.has(id))){claimed=next;render()}
+  }catch{}
+}
+async function claim(id){
+  if(!LIVE){claimed.add(id);try{localStorage.setItem("wl-claimed",JSON.stringify([...claimed]))}catch{};return "ok"}
+  try{const r=await fetch(`${SB_URL}/rest/v1/gift_claims`,{method:"POST",headers:{...SB_H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({item_id:id})});
+    if(r.ok){claimed.add(id);return "ok"} if(r.status===409){claimed.add(id);return "taken"} return "error";
+  }catch{return "error"}
+}
+let filter="all",confirming=null;
+const fmt=p=>p==null?"por confirmar":new Intl.NumberFormat("es-PE",{style:"currency",currency:"PEN",maximumFractionDigits:2}).format(p);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+function card(it,n,c){
+  const b=band(it.price);
+  const act=c?`<span class="done">✓ alguien ya lo regala</span>`:confirming===it.id?`<div class="confirm"><span>¿lo compraste?</span><button class="yes" data-yes="${it.id}">sí, marcar</button><button class="no" data-no>no</button></div>`:`<button class="btn" data-claim="${it.id}">yo lo regalo</button>`;
+  const srcs=[...EXTS.map(e=>`fotos/${n}.${e}`),...(it.image?[it.image]:[])];
+  return `<li class="card${c?" claimed":""}">
+    <a class="tile" href="${esc(it.url)}" target="_blank" rel="noreferrer">
+      <img src="${srcs[0]}" data-srcs='${JSON.stringify(srcs).replace(/'/g,"&#39;")}' data-i="0" data-ph="${esc(it.title.toLowerCase())}" alt="${esc(it.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="nextImg(this)">
+      <span class="tag mono">${it.favorite?'<span class="fav">♥ favorito</span>':(b?b.label:"")}</span>
+      ${c?`<span class="stamp mono">ya regalado</span>`:""}
+      <span class="go">${arrow}</span>
+    </a>
+    <div class="meta">
+      <div class="row"><span class="mono">${n}${it.brand?`<span class="brand-s"> · ${esc(it.brand)}</span>`:""}</span><span class="price">${fmt(it.price)}</span></div>
+      <h3>${esc(it.title)}</h3>
+      ${it.details?`<p class="detail">${esc(it.details)}</p>`:""}
+      <div class="act">${act}</div>
+    </div></li>`;
+}
+function render(){
+  const avail=ITEMS.filter(i=>!claimed.has(i.id)).length;
+  document.getElementById("topbar").textContent=`navidad 2026 · ${ITEMS.length} regalos · ${ITEMS.length-avail} ya comprados`;
+  document.getElementById("checked").textContent=`precios referenciales en soles · revisados el ${window.PRICES_CHECKED_ON}`;
+  const fs=[{key:"all",label:"todos",count:ITEMS.length},{key:"available",label:"disponibles",count:avail},...BANDS.map(b=>({key:b.key,label:b.label,count:ITEMS.filter(i=>band(i.price)===b).length}))];
+  document.getElementById("filters").innerHTML=fs.map(f=>`<button data-f="${f.key}" aria-pressed="${filter===f.key}">${f.label}<sup>${f.count}</sup></button>`).join("");
+  const all=ITEMS.map((it,i)=>({it,n:String(i+1).padStart(2,"0")}));
+  const favs=all.filter(({it})=>it.favorite);
+  document.getElementById("favs-sec").hidden=!favs.length;
+  document.getElementById("favgrid").innerHTML=favs.map(({it,n})=>card(it,n,claimed.has(it.id))).join("");
+  const vis=all.filter(({it})=>filter==="all"||(filter==="available"?!claimed.has(it.id):band(it.price)?.key===filter));
+  document.getElementById("grid").innerHTML=vis.map(({it,n})=>card(it,n,claimed.has(it.id))).join("")||`<li style="grid-column:1/-1;background:var(--tile);padding:96px 16px;text-align:center;color:var(--muted);font-size:14px">No hay regalos en este filtro.</li>`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const st=document.getElementById("status");
+  if(t.dataset.f){filter=t.dataset.f;render()}
+  else if(t.dataset.claim){confirming=t.dataset.claim;render()}
+  else if(t.dataset.yes){t.disabled=true;t.textContent="marcando…";claim(t.dataset.yes).then(res=>{confirming=null;
+    st.textContent=res==="ok"?"¡Gracias! Quedó marcado como comprado para todos. Shh, Dani no ve quién fue.":res==="taken"?"Alguien ya lo había marcado justo antes. Elige otro regalo 🙂":"No se pudo marcar. Revisa tu conexión e inténtalo de nuevo.";
+    render()})}
+  else if("no" in t.dataset){confirming=null;render()}
+  else if(t.id==="share"){navigator.clipboard?.writeText(location.href).then(()=>{t.textContent="enlace copiado ✓";setTimeout(()=>t.textContent="compartir lista",1800)},()=>st.textContent="No se pudo copiar el enlace.")}
+});
+render();
+if(LIVE){document.querySelector(".preview-flag")?.remove();loadClaims();setInterval(loadClaims,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadClaims()})}
+</script>
+</body>
+</html>
